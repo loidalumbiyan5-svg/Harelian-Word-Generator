@@ -1,0 +1,60 @@
+// Harelian Word Generator
+
+// Root pools (can expand these!)
+const roots = [
+  "ka", "lor", "mir", "ny", "th", "za", "ry", "pry", "el", "or", "vin", "astr", "lun", "sol", "riv", "silv", "pet", "fau"
+];
+
+const vowels = ["a", "e", "i", "o", "u", "y"];
+const consonants = ["b","c","d","f","g","h","j","k","l","m","n","p","q","r","s","t","v","w","x","z"];
+
+// Affixes
+const affixes = ["-in","-rin","-ir","-or","-un","-ith","-al","-el","-ithir"];
+
+// Optional categories
+const categories = {
+  nature: ["ka","mir","riv","silv","lun","sol"],
+  cosmic: ["astr","th","pry","ny","za","or"],
+  mystical: ["el","vin","mir","fau","or"]
+};
+
+// Utility: pick a random element from an array
+function pickRandom(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+// Generate a Harelian word
+function generateHarelianWord(options = {}) {
+  let rootPool = options.category ? categories[options.category] || roots : roots;
+  
+  let root = pickRandom(rootPool);
+
+  // Optionally mutate the root: duplicate consonants or vowels (lyrhari style)
+  if (Math.random() > 0.5) {
+    root = root.split("").map(char => Math.random() > 0.7 ? char+char : char).join("");
+  }
+
+  // Attach a random affix
+  let affix = pickRandom(affixes);
+
+  // Combine and return
+  return root + affix;
+}
+
+// Example usage
+console.log("Random Harelian word:", generateHarelianWord());
+console.log("Random Nature word:", generateHarelianWord({category: "nature"}));
+console.log("Random Cosmic word:", generateHarelianWord({category: "cosmic"}));
+console.log("Random Mystical word:", generateHarelianWord({category: "mystical"}));
+
+// Generate multiple words at once
+function generateBatch(count = 10, category) {
+  let words = [];
+  for(let i=0; i<count; i++) {
+    words.push(generateHarelianWord({category}));
+  }
+  return words;
+}
+
+console.log("Batch of 10 random Harelian words:", generateBatch(10));
+console.log("Batch of 10 cosmic words:", generateBatch(10, "cosmic"));
